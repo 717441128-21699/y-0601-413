@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0a0e27;
+  color: #e8eaf0;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0e27;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a2049;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3069;
+}
+
+@layer components {
+  .card-dark {
+    @apply bg-brand-dark-card border border-brand-dark-border rounded-xl p-4 transition-all duration-200;
+  }
+  .card-dark:hover {
+    @apply border-brand-gold/30 shadow-lg shadow-brand-gold/5;
+  }
+  .btn-gold {
+    @apply bg-gradient-to-r from-brand-gold to-brand-gold-light text-brand-dark font-semibold px-5 py-2 rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-brand-gold/30 active:scale-95;
+  }
+  .btn-gold-outline {
+    @apply border border-brand-gold text-brand-gold px-5 py-2 rounded-full transition-all duration-200 hover:bg-brand-gold/10 active:scale-95;
+  }
+  .text-profit {
+    @apply text-brand-up;
+  }
+  .text-loss {
+    @apply text-brand-down;
+  }
+  .glow-border {
+    box-shadow: 0 0 5px rgba(240, 185, 11, 0.2), 0 0 10px rgba(240, 185, 11, 0.1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #0f1535 25%, #1a2049 50%, #0f1535 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
